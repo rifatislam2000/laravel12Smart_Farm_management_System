@@ -1,18 +1,33 @@
-import { defineConfig } from 'vite';
-import laravel from 'laravel-vite-plugin';
-import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from "vite";
+import laravel from "laravel-vite-plugin";
+import react from "@vitejs/plugin-react";
+import inertia from "@inertiajs/vite";
+import tailwindcss from "@tailwindcss/vite";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            input: ["resources/css/app.css", "resources/js/app.jsx"],
             refresh: true,
         }),
+
+        react(),
+        inertia(),
         tailwindcss(),
     ],
+
+    resolve: {
+        alias: {
+            "@admin": fileURLToPath(
+                new URL("./resources/js/AdminKit", import.meta.url),
+            ),
+        },
+    },
+
     server: {
         watch: {
-            ignored: ['**/storage/framework/views/**'],
+            ignored: ["**/storage/framework/views/**"],
         },
     },
 });
