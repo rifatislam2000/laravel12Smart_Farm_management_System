@@ -17,6 +17,20 @@ export default defineConfig({
         tailwindcss(),
     ],
 
+    css: {
+        preprocessorOptions: {
+            scss: {
+                // Bootstrap and the integrated AdminKit theme still use legacy Sass APIs.
+                silenceDeprecations: [
+                    "import",
+                    "if-function",
+                    "global-builtin",
+                    "color-functions",
+                ],
+            },
+        },
+    },
+
     resolve: {
         alias: {
             "@admin": fileURLToPath(

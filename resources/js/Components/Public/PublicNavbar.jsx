@@ -4,13 +4,13 @@ export default function PublicNavbar() {
     const { url } = usePage();
     const links = [
         ["Home", "/"],
-        ["Farm Solutions", "/farm-solutions"],
-        ["Login", "/login"],
         ["About", "/about"],
         ["Features", "/features"],
         ["Services", "/services"],
         ["Pricing", "/pricing"],
         ["Contact", "/contact"],
+        ["Farm Solutions", "/farm-solutions"],
+        ["Admin Login", "/login"],
     ];
 
     const isActive = (href) => href === "/" ? url === "/" : url.startsWith(href);

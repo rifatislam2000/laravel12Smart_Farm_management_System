@@ -1,5 +1,6 @@
 import { Link } from "@inertiajs/react";
 import { useEffect, useRef } from "react";
+import { Globe } from "lucide-react";
 import SimpleBar from "simplebar-react";
 import { Offcanvas } from "@admin/components/bootstrap/offcanvas";
 import { useLayout } from "@admin/contexts/layout-context";
@@ -73,6 +74,11 @@ export function Sidebar() {
             </div>
           </div>
         </div>
+
+        <Link className="sidebar-link" href="/" onClick={closeSheet}>
+          <Globe className="align-middle" />{" "}
+          <span className="align-middle">Visit Website</span>
+        </Link>
       </SimpleBar>
     </Offcanvas>
   );
